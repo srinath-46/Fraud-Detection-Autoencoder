@@ -1,0 +1,23 @@
+{
+  "isolation_forest": {
+    "model_name": "Isolation Forest",
+    "train_samples": 192611,
+    "n_estimators": 200,
+    "contamination": 0.005,
+    "random_state": 42,
+    "fit_time_seconds": 2.012,
+    "model_path": "models\\isolation_forest\\model.joblib"
+  },
+  "one_class_svm": {
+    "model_name": "One-Class SVM",
+    "total_available_train_samples": 192611,
+    "train_samples_used": 25000,
+    "subsampled": true,
+    "kernel": "rbf",
+    "nu": 0.01,
+    "gamma": "scale",
+    "random_state": 42,
+    "fit_time_seconds": 0.902,
+    "model_path": "models\\one_class_svm\\model.joblib"
+  }
+}

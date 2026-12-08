@@ -1,0 +1,243 @@
+[
+  {
+    "dataset_name": "creditcard",
+    "file_metadata": {
+      "path": "C:\\Users\\lsrin\\Downloads\\creditcard.csv.zip",
+      "file_format": "zip",
+      "compressed_size_mb": 69.1557,
+      "uncompressed_size_mb": 150.8288,
+      "archive_members": [
+        "creditcard.csv"
+      ]
+    },
+    "shape": {
+      "rows": 284807,
+      "columns": 31
+    },
+    "columns": [
+      "Time",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "Amount",
+      "Class"
+    ],
+    "dtypes": {
+      "Time": "float64",
+      "V1": "float64",
+      "V2": "float64",
+      "V3": "float64",
+      "V4": "float64",
+      "V5": "float64",
+      "V6": "float64",
+      "V7": "float64",
+      "V8": "float64",
+      "V9": "float64",
+      "V10": "float64",
+      "V11": "float64",
+      "V12": "float64",
+      "V13": "float64",
+      "V14": "float64",
+      "V15": "float64",
+      "V16": "float64",
+      "V17": "float64",
+      "V18": "float64",
+      "V19": "float64",
+      "V20": "float64",
+      "V21": "float64",
+      "V22": "float64",
+      "V23": "float64",
+      "V24": "float64",
+      "V25": "float64",
+      "V26": "float64",
+      "V27": "float64",
+      "V28": "float64",
+      "Amount": "float64",
+      "Class": "int64"
+    },
+    "target_column": "Class",
+    "validation": {
+      "is_valid": true,
+      "row_count": 284807,
+      "column_count": 31,
+      "missing_values_total": 0,
+      "missing_by_column": {},
+      "duplicate_rows": 1081,
+      "missing_required_columns": [],
+      "non_numeric_columns": [],
+      "errors": []
+    },
+    "class_distribution": {
+      "normal_0": 284315,
+      "fraud_1": 492,
+      "fraud_percentage": 0.1727,
+      "imbalance_ratio": 577.88
+    },
+    "duplicate_by_class": {
+      "normal_duplicates": 1062,
+      "fraud_duplicates": 19
+    },
+    "amount_stats": {
+      "normal": {
+        "count": 284315,
+        "mean": 88.291,
+        "median": 22.0,
+        "std": 250.1051,
+        "min": 0.0,
+        "p95": 364.409,
+        "max": 25691.16
+      },
+      "fraud": {
+        "count": 492,
+        "mean": 122.2113,
+        "median": 9.25,
+        "std": 256.6833,
+        "min": 0.0,
+        "p95": 640.905,
+        "max": 2125.87
+      }
+    },
+    "extra": {
+      "time_span_hours": 48.0
+    }
+  },
+  {
+    "dataset_name": "paysim",
+    "file_metadata": {
+      "path": "C:\\Users\\lsrin\\Downloads\\PS_20174392719_1491204439457_log.csv.zip",
+      "file_format": "zip",
+      "compressed_size_mb": 186.3856,
+      "uncompressed_size_mb": 493.5348,
+      "archive_members": [
+        "PS_20174392719_1491204439457_log.csv"
+      ]
+    },
+    "shape": {
+      "rows": 6362620,
+      "columns": 11
+    },
+    "columns": [
+      "step",
+      "type",
+      "amount",
+      "nameOrig",
+      "oldbalanceOrg",
+      "newbalanceOrig",
+      "nameDest",
+      "oldbalanceDest",
+      "newbalanceDest",
+      "isFraud",
+      "isFlaggedFraud"
+    ],
+    "dtypes": {
+      "step": "int64",
+      "type": "str",
+      "amount": "float64",
+      "nameOrig": "str",
+      "oldbalanceOrg": "float64",
+      "newbalanceOrig": "float64",
+      "nameDest": "str",
+      "oldbalanceDest": "float64",
+      "newbalanceDest": "float64",
+      "isFraud": "int64",
+      "isFlaggedFraud": "int64"
+    },
+    "target_column": "isFraud",
+    "validation": {
+      "is_valid": true,
+      "row_count": 6362620,
+      "column_count": 11,
+      "missing_values_total": 0,
+      "missing_by_column": {},
+      "duplicate_rows": 0,
+      "missing_required_columns": [],
+      "non_numeric_columns": [],
+      "errors": []
+    },
+    "class_distribution": {
+      "normal_0": 6354407,
+      "fraud_1": 8213,
+      "fraud_percentage": 0.1291,
+      "imbalance_ratio": 773.7
+    },
+    "duplicate_by_class": {},
+    "amount_stats": {
+      "normal": {
+        "count": 6354407,
+        "mean": 178197.0417,
+        "median": 74684.72,
+        "std": 596236.9813,
+        "min": 0.01,
+        "p95": 515610.423,
+        "max": 92445516.64
+      },
+      "fraud": {
+        "count": 8213,
+        "mean": 1467967.2991,
+        "median": 441423.44,
+        "std": 2404252.9472,
+        "min": 0.0,
+        "p95": 8006429.04,
+        "max": 10000000.0
+      }
+    },
+    "extra": {
+      "transaction_type_breakdown": {
+        "CASH_IN": {
+          "total": 1399284,
+          "normal": 1399284,
+          "fraud": 0
+        },
+        "CASH_OUT": {
+          "total": 2237500,
+          "normal": 2233384,
+          "fraud": 4116
+        },
+        "DEBIT": {
+          "total": 41432,
+          "normal": 41432,
+          "fraud": 0
+        },
+        "PAYMENT": {
+          "total": 2151495,
+          "normal": 2151495,
+          "fraud": 0
+        },
+        "TRANSFER": {
+          "total": 532909,
+          "normal": 528812,
+          "fraud": 4097
+        }
+      },
+      "step_range": [
+        1,
+        743
+      ]
+    }
+  }
+]

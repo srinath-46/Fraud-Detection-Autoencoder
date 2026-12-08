@@ -1,0 +1,71 @@
+# Fraud Detection Using Unsupervised Autoencoders - Configuration
+
+project:
+  name: "Fraud-Detection-Autoencoder"
+  random_seed: 42
+  device: "auto" # "auto" uses CUDA if available, otherwise CPU
+
+datasets:
+  primary:
+    name: "creditcard"
+    path: "data/raw/creditcard.csv.zip"
+    target_column: "Class"
+  secondary:
+    name: "paysim"
+    path: "data/raw/paysim.csv.zip"
+    target_column: "isFraud"
+
+experiment:
+  # Curated normal-only training & validation;
+  # labels are NEVER used as model inputs, training targets, or threshold-tuning targets.
+  methodology: "normal_only_train_curated"
+  deduplicate: true
+  test_ratio: 0.20
+  val_ratio_of_normal: 0.15
+  scaler: "standard" # "standard" or "robust"
+  log1p_amount: true
+
+autoencoder:
+  encoder_dims: [48, 24]
+  latent_dim: 10
+  decoder_dims: [24, 48]
+  activation: "leaky_relu"
+  dropout: 0.0
+  use_layer_norm: true
+
+training:
+  batch_size: 256
+  epochs: 40
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  early_stopping_patience: 7
+  input_noise_std: 0.05
+  checkpoint_dir: "models/autoencoder"
+
+detection:
+  error_metric: "mse" # "mse" or "mae"
+  normalize_by_val_error: true
+  threshold_method: "mean_std" # "percentile", "mean_std", or "iqr"
+  threshold_percentile: 99.0
+  std_multiplier: 3.0
+  iqr_multiplier: 3.0
+  investigation_multiplier: 1.5 # >= 1.5x threshold -> "Requires Investigation"
+
+comparison_models:
+  isolation_forest:
+    n_estimators: 200
+    contamination: 0.005
+    random_state: 42
+    n_jobs: -1
+  one_class_svm:
+    kernel: "rbf"
+    nu: 0.01
+    gamma: "scale"
+    max_train_samples: 25000 # One-Class SVM scales quadratically/cubically with N
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  reports_figures_dir: "reports/figures"
+  reports_metrics_dir: "reports/metrics"
+  models_dir: "models"
